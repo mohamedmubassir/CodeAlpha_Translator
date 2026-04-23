@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Translator</title>
+</head>
+<body>
+
+<h2>Language Translator</h2>
+
+<form method="POST">
+    <textarea name="text" placeholder="Enter text"></textarea><br><br>
+
+    Source:
+    <select name="src">
+        <option value="en">English</option>
+        <option value="ta">Tamil</option>
+        <option value="hi">Hindi</option>
+    </select>
+
+    Target:
+    <select name="dest">
+        <option value="ta">Tamil</option>
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Translate</button>
+</form>
+
+<h3>Output:</h3>
+<p id="output">{{ translated_text }}</p>
+
+<button onclick="copyText()">Copy</button>
+
+<script>
+function copyText() {
+    navigator.clipboard.writeText(document.getElementById("output").innerText);
+}
+</script>
+
+</body>
+</html>
